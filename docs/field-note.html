@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Why a fare disappeared at 375 pixels · BrowserBench</title>
+    <link rel="icon" href="../assets/mark.svg" />
+    <style>
+      @font-face {
+        font-family: Jakarta;
+        src: url(../assets/sans.woff2);
+      }
+      @font-face {
+        font-family: Plex;
+        src: url(../assets/mono.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 26px 24px 65px;
+        color: #20223d;
+        font:
+          16px/1.7 Jakarta,
+          sans-serif;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #d9dded;
+        padding-bottom: 20px;
+        font-size: 14px;
+      }
+      nav a:first-child {
+        font-size: 19px;
+        font-weight: 830;
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      a {
+        color: #443bc3;
+        text-underline-offset: 3px;
+      }
+      h1,
+      h2 {
+        line-height: 1.16;
+        letter-spacing: -0.04em;
+      }
+      h1 {
+        font-size: clamp(31px, 6vw, 49px);
+        max-width: 700px;
+        margin: 32px 0 16px;
+      }
+      h2 {
+        font-size: 24px;
+        margin-top: 32px;
+      }
+      p {
+        margin: 12px 0;
+        color: #343955;
+      }
+      p.intro {
+        font-size: 18px;
+        line-height: 1.55;
+      }
+      pre,
+      code,
+      td {
+        font-family: Plex, monospace;
+        font-size: 0.9em;
+      }
+      pre {
+        padding: 16px;
+        border-radius: 9px;
+        background: #f2f2fc;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 26px 0 10px;
+      }
+      figure {
+        margin: 0;
+        border-radius: 11px;
+        overflow: hidden;
+        border: 1px solid #d3d9e8;
+      }
+      figure img {
+        width: 100%;
+        display: block;
+        margin: -99% 0 -26%;
+      }
+      figcaption {
+        padding: 7px 12px;
+        color: #324556;
+        background: #e9f1f3;
+        position: relative;
+        z-index: 2;
+        font-size: 13px;
+        font-weight: 730;
+      }
+      figure div {
+        overflow: hidden;
+      }
+      small {
+        color: #575a78;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        font-size: 15px;
+      }
+      td,
+      th {
+        border-bottom: 1px solid #dbdeec;
+        padding: 8px 6px;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        font-size: 13px;
+      }
+      footer {
+        border-top: 1px solid #d3d9e8;
+        padding-top: 16px;
+        font-size: 13px;
+        color: #515776;
+        margin-top: 35px;
+      }
+      @media (max-width: 570px) {
+        body {
+          padding: 16px;
+          font-size: 15px;
+        }
+        section {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        nav a:first-child {
+          font-size: 15px;
+        }
+        table {
+          font-size: 13px;
+        }
+        th,
+        td {
+          padding: 7px 3px;
+          font-size: 12px;
+        }
+      }
+      h1 {
+        text-wrap: balance;
+      }
+      figure img {
+        margin-bottom: -30%;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../index.html"
+        ><img src="../assets/mark.svg" alt="" width="29" height="29" />BrowserBench</a
+      ><a href="../report/results.json">Raw results</a>
+    </nav>
+    <article>
+      <h1>Why a fare disappeared at 375 pixels</h1>
+      <p class="intro">
+        The page fit the phone. The price didn’t. A check for horizontal page scrolling missed a payment
+        total that had lost its last digits.
+      </p>
+      <section>
+        <figure>
+          <figcaption>Regression · Chromium</figcaption>
+          <div>
+            <img
+              src="../report/chromium-375x555-regression.png"
+              alt="The fare is cut off after CHF and part of the first digit."
+            />
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Fixed · Chromium</figcaption>
+          <div>
+            <img
+              src="../report/chromium-375x555-fixed.png"
+              alt="The entire price CHF 84.00 is visible."
+            />
+          </div>
+        </figure>
+      </section>
+      <small
+        >Cropped from the <a href="../report/chromium-375x555-regression.png">problem</a> and
+        <a href="../report/chromium-375x555-fixed.png">corrected</a> screenshots of a fictional railway
+        checkout.</small
+      >
+      <h2>Find the edge that matters</h2>
+      <p>
+        The ticket has 16 pixels of outer margin and 20 pixels of inner padding on each side. That leaves
+        a fare row 303 CSS pixels wide. The first grid track has a 238-pixel minimum. After the 10-pixel
+        gap, only 55 pixels remain for a price that needs about 112.
+      </p>
+      <p>
+        The
+        <a href="https://www.w3.org/TR/css-grid-1/#valdef-grid-template-columns-minmax"
+          >minimum track size</a
+        >
+        prevents the label column from shrinking. The fare row uses
+        <a href="https://www.w3.org/TR/css-overflow-3/#valdef-overflow-hidden"
+          ><code>overflow: hidden</code></a
+        >, so the page itself never gets wider. The defect is visible inside the card.
+      </p>
+      <h2>Measure the price against its container</h2>
+      <p>
+        After the web font loads, compare the right edges from
+        <a href="https://www.w3.org/TR/cssom-view-1/#dom-element-getboundingclientrect"
+          ><code>getBoundingClientRect()</code></a
+        >. This row has no right border or scrollbar, so the row’s right edge is also the clipping edge.
+      </p>
+      <pre>
+await document.fonts.ready
+const right = selector =&gt;
+  document.querySelector(selector).getBoundingClientRect().right
+const lost = Math.max(0, right('.price') - right('.fare'))</pre>
+      <p>
+        In Chromium the price ends at 395.94 while the row ends at 339. The lost width is 56.94 pixels.
+        Measuring from the viewport edge at 375 would report only 20.94 pixels. Both warnings describe
+        one element.
+      </p>
+      <h2>Let the label column shrink</h2>
+      <pre>
+/* Before */
+.fare { grid-template-columns: minmax(238px, 1fr) auto; }
+
+/* After */
+.fare { grid-template-columns: minmax(0, 1fr) auto; }</pre>
+      <p>
+        The label can now yield space to the unbroken price. The table counts pixels that changed between
+        each engine’s own baseline and candidate at 375 × 555. One RGB channel must change by more than
+        15 for a pixel to count.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Engine</th>
+            <th>Clipped</th>
+            <th>Before fix</th>
+            <th>After fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Chromium</td>
+            <td>56.94 px</td>
+            <td>1,340</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Firefox</td>
+            <td>56.95 px</td>
+            <td>1,225</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>WebKit</td>
+            <td>56.94 px</td>
+            <td>1,188</td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Try it yourself</h2>
+      <p>
+        Open <a href="../index.html#live">Live check</a> at 375 pixels. Widen the frame to 450, then
+        return to 375 and choose Fixed. The clipped width should fall to zero in both cases. The other
+        recorded widths, 820 and 1280, passed in all three engines even before the repair.
+      </p>
+      <p>
+        These are controlled desktop browser runs at a device scale factor of one. A longer translated
+        label, a larger system font or a physical phone could expose a different issue. Each would need a
+        new test.
+      </p>
+      <footer>
+        Independent demonstration with synthetic content. Built and documented with Codex assistance.
+        <a href="https://github.com/samuelnnorto-crypto/browserbench-qa">Reproduce the run</a>
+      </footer>
+    </article>
+  </body>
+</html>

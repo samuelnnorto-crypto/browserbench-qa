@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrowserBench · Visual regression review</title>
+<meta name="description" content="Replay a checkout regression in Chromium, Firefox and WebKit. Compare real screenshots, inspect clipping and try a live layout check.">
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="report/results.js"></script><script defer src="desk.js"></script>
+</head><body>
+<header>
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="34" height="34">BrowserBench</a>
+  <nav><button id="compare" aria-pressed="true" data-t="Compare|对比"></button><button id="test" aria-pressed="false" data-t="Live check|实时检查"></button><a href="docs/field-note.html" target="_blank" rel="noopener" data-t="Field note|复现手记" data-i="ext"></a></nav>
+  <div class="actions"><button id="lang">中文</button><a id="src" aria-label="Source on GitHub" href="https://github.com/samuelnnorto-crypto/browserbench-qa" data-i="code" target="_blank" rel="noopener"></a>
+  <button id="export" class="primary" data-i="down"><span data-t="Report|报告"></span></button></div>
+</header>
+<div id="layout">
+  <aside>
+    <div class="head"><h2 data-t="Test matrix|测试矩阵"></h2><span id="score"></span></div>
+    <div id="bar" aria-hidden="true"></div>
+    <div id="cases"></div>
+    <div class="foot" data-t="Recorded with Playwright|使用 Playwright 录制"></div>
+  </aside>
+  <main>
+    <div class="heading">
+      <div><h1 data-t="Ridgeway checkout|缆车购票页"></h1><div class="meta" id="meta"></div></div>
+      <div class="pill builds"><button id="regression" aria-pressed="true" data-t="Regression|问题版本"></button><button id="fixed" aria-pressed="false" data-t="Fixed|修复版本"></button></div>
+    </div>
+    <section id="recorded">
+      <div class="ribbon">
+        <div class="pill modes"><button id="pair" aria-pressed="true" data-i="pair"><span data-t="Side by side|并排"></span></button><button id="wipe" aria-pressed="false" data-i="wipe"><span data-t="Wipe|滑动"></span></button><button id="diff" aria-pressed="false" data-i="diff"><span data-t="Pixel diff|像素差异"></span></button></div>
+        <button class="toggle" id="mark" aria-pressed="true"><i></i><span data-t="Highlight|标记"></span></button>
+      </div>
+      <div id="stage"></div>
+      <div id="finding" role="status"></div>
+    </section>
+    <section id="live" hidden>
+      <div class="ribbon"><label for="width" data-t="Viewport width|视口宽度"></label><input id="width" min="320" max="680" step="1" value="375" type="range"><output id="px" for="width">375 px</output><button id="again" data-i="again"><span data-t="Rerun|复测"></span></button></div>
+      <div class="livebody">
+        <div id="frameSpace"><iframe id="preview" title="Local ticket fixture" src="about:blank" width="375" height="565"></iframe></div>
+        <div class="livecopy"><h2 data-t="This browser|本机浏览器"></h2><p data-t="Drag the slider to measure the ticket at a new width. This check uses the page in the frame and leaves the recorded runs unchanged.|拖动滑块，实时测量嵌入的票务页面。此操作不影响已录制的结果。"></p>
+        <div id="liveResult" aria-live="polite"></div>
+        <details open><summary data-t="Grid rule|网格规则"></summary><pre id="css"></pre></details>
+        <a href="docs/field-note.html" data-i="ext" data-t="Read the field note|阅读复现手记" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog><div class="spread"><h2 id="dtitle"></h2><button data-i="close" id="close" aria-label="Close"></button></div><section id="modalBody"></section></dialog>
+<noscript>Read the <a href="report/report.html">static test report</a> without JavaScript.</noscript>
+</body></html>

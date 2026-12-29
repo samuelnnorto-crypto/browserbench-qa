@@ -1,0 +1,189 @@
+@font-face {
+  font-family: Jakarta;
+  src: url(../assets/sans.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #e9f1f3;
+  color: #142f43;
+  font:
+    14px Jakarta,
+    sans-serif;
+}
+main {
+  margin: auto;
+  width: min(100% - 32px, 880px);
+}
+header,
+header b,
+li,
+ul,
+button {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 55px;
+  justify-content: space-between;
+}
+header b {
+  font-size: 19px;
+  letter-spacing: -0.7px;
+  gap: 6px;
+  font-weight: 850;
+}
+header svg {
+  width: 30px;
+}
+header span {
+  font-size: 11px;
+  color: #34566a;
+  font-weight: 600;
+}
+article {
+  background: white;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px #17334610;
+}
+.art {
+  background: #9ed2dd url(ridge.svg) center/cover;
+  aspect-ratio: 2.02;
+}
+section {
+  padding: 19px 20px 21px;
+}
+.tag {
+  color: #28615b;
+  background: #e6f2e7;
+  border-radius: 16px;
+  font-size: 11px;
+  display: inline-block;
+  padding: 4px 11px;
+  font-weight: 700;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: -1px;
+  line-height: 1.25;
+  margin: 8px 0 4px;
+  font-weight: 830;
+}
+p {
+  color: #466175;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+  gap: 19px;
+}
+li {
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 650;
+}
+li svg,
+button svg {
+  stroke: currentColor;
+  fill: none;
+  width: 17px;
+  height: 18px;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 0 16px;
+  border-top: 1px solid #d8e1e5;
+  overflow: hidden;
+}
+.label {
+  font-weight: 720;
+  font-size: 14px;
+}
+.label small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 550;
+  color: #456071;
+}
+.price {
+  font-size: 22px;
+  font-weight: 830;
+  white-space: nowrap;
+  letter-spacing: -0.7px;
+  text-align: right;
+}
+button {
+  width: 100%;
+  height: 45px;
+  justify-content: center;
+  gap: 10px;
+  background: #11354a;
+  color: white;
+  font:
+    700 14px Jakarta,
+    sans-serif;
+  border: none;
+  border-radius: 9px;
+}
+@media (min-width: 700px) {
+  main {
+    padding: 14px 0;
+  }
+  header {
+    height: 80px;
+  }
+  header b {
+    font-size: 25px;
+  }
+  header span {
+    font-size: 14px;
+  }
+  article {
+    display: grid;
+    grid-template-columns: 44% 56%;
+  }
+  section {
+    padding: 35px;
+  }
+  .art {
+    aspect-ratio: auto;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  ul {
+    margin: 32px 0;
+  }
+  .fare {
+    padding: 24px 0;
+  }
+  button {
+    height: 52px;
+  }
+}
+@media (min-width: 700px) {
+  .art {
+    background-position: 66% center;
+  }
+}
+/* The defect is a desktop minimum track carried into a compact design. */
+.regression .fare {
+  grid-template-columns: minmax(238px, 1fr) auto;
+}
+.regression.patched .fare {
+  grid-template-columns: minmax(0, 1fr) auto;
+}

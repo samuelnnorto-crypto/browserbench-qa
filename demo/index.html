@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ridgeway · Day pass fixture</title>
+<link rel="stylesheet" href="ticket.css">
+<script>
+const build=new URLSearchParams(location.search).get('build');
+if(['regression','fixed'].includes(build)) document.documentElement.classList.add('regression');
+if(build==='fixed')document.documentElement.classList.add('patched');
+</script></head><body>
+<main aria-label="Fictional ticket, for layout tests only">
+  <header><b><svg viewBox="0 0 44 32" fill="none" stroke="#ff592b" stroke-width="5" stroke-linejoin="round"><path d="m2 29 14-24 13 24H2m18-16 6-9 15 25h-9"/></svg>Ridgeway</b><span>Mountain railway</span></header>
+  <article>
+    <div class="art" role="img" aria-label="An orange cable car above an alpine valley"></div>
+    <section>
+      <div class="tag">Return ticket</div><h1 data-bench="Trip title">Summit day pass</h1>
+      <p>Valley station to North Peak</p>
+      <ul><li><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3ZM7 2v6m10-6v6M3 10h18"/></svg>Sat, 18 Sep</li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3q0-5 8-5t8 5v3"/></svg>2 adults</li></ul>
+      <div class="fare" data-bench="Fare row">
+        <div class="label">Total fare <small>Taxes included</small></div>
+        <strong class="price" data-bench="Total price">CHF 84.00</strong>
+      </div>
+      <button type="button" data-bench="Continue button" onclick="this.textContent='Preview only'">Continue <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    </section>
+  </article>
+</main>
+<script src="../lab/audit.js"></script>
+<script>
+if(parent!==window){
+  let tick;
+  function measure(){
+    cancelAnimationFrame(tick);
+    tick=requestAnimationFrame(()=>parent.postMessage({kind:'ticket-measure',build,info:inspectLayout(document)},location.protocol==='file:'?'*':location.origin));
+  }
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',()=>document.fonts.ready.then(measure));
+}
+</script></body></html>
